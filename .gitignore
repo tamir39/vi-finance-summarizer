@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# uv / venv
+.venv/
+venv/
+env/
+.uv/
+uv.lock
+
+# Notebooks
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code local overrides (keep shared .claude/settings.json if you add one)
+.claude/settings.local.json
+.claude/*.local.*
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Project artefacts — data and checkpoints stay out of git
+data/raw/**
+data/processed/**
+data/splits/**
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/splits/.gitkeep
+checkpoints/
+runs/
+wandb/
+mlruns/
+outputs/
+.cache/
+*.ckpt
+*.pt
+*.bin
+*.safetensors
+
+# Scratch files at repo root (prefix with _). Anchored so src/vifs/__init__.py etc. are not matched.
+/_*.py
+/_*.txt
+/_*.json
