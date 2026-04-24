@@ -1,0 +1,28 @@
+model:
+  name: vit5_base
+  pretrained_id: VietAI/vit5-base
+  max_input_length: 1024
+  max_output_length: 256
+data:
+  train_jsonl: data/splits/train.jsonl
+  val_jsonl: data/splits/val.jsonl
+  test_jsonl: data/splits/test.jsonl
+  source_field: article
+  summary_field: summary
+train:
+  epochs: 5
+  per_device_batch_size: 4
+  grad_accum: 4
+  lr: 3.0e-4
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  fp16: true
+  seed: 42
+  output_dir: outputs/vit5_base
+gen:
+  num_beams: 4
+  length_penalty: 1.0
+  min_length: 80
+  max_length: 200
+  no_repeat_ngram_size: 3
+  early_stopping: true
